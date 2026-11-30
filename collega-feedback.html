@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback voor Marcel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Ter AA huisstijl */
+  --basis:#EFA242; --oranje:#FF5900;
+  --l-geel:#FFE398; --l-zalm:#F8CBAF; --l-mint:#A6EBC7;
+  --m-zalm:#FF996E; --m-groen:#26C373;
+  --d-oker:#CD963C; --d-oranje:#D2652A; --d-groen:#3D6B52;
+  --tekst:#1E2426; --zacht:#53666B; --lijn:#E4E1DA; --vlak:#FBF8F2;
+  --l1:#D2652A; --l2:#FF996E; --l3:#D9D6CF; --l4:#A6EBC7; --l5:#26C373;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{font-family:Poppins,Arial,sans-serif;color:var(--tekst);background:#fff;font-size:16px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+
+/* ---------- studentkant: geen scrollen, knoppenbalk altijd zichtbaar ---------- */
+body.student{overflow:hidden}
+#student{height:100dvh;display:flex;flex-direction:column}
+.top{flex:none;width:100%;max-width:760px;margin:0 auto;padding:14px 16px 6px;display:flex;align-items:center;gap:16px}
+.logo{color:var(--basis);height:30px;flex:none}
+.logo svg{height:100%;width:auto;display:block}
+.voortgang{flex:1;height:8px;background:var(--vlak);border-radius:99px;overflow:hidden}
+.voortgang i{display:block;height:100%;width:0;background:var(--basis);border-radius:99px;transition:width .35s ease}
+main#scherm{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:760px;margin:0 auto;padding:10px 16px 16px;display:flex;flex-direction:column}
+.binnen{margin-block:auto;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#navbar{flex:none;border-top:1.5px solid var(--lijn);background:#fff}
+#navbar .rij{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.teller{font-size:13px;color:var(--zacht)}
+
+.label{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--d-oker);margin-bottom:6px}
+h1{font-weight:600;font-size:clamp(28px,6vw,42px);line-height:1.1;margin:0 0 12px}
+h2{font-weight:600;font-size:clamp(20px,4.2vw,26px);line-height:1.25;margin:0 0 6px}
+p{margin:0 0 10px}
+.hint{color:var(--zacht);font-size:14px}
+
+.hero{position:relative;background:var(--l-geel);border-radius:24px;padding:30px 26px 26px;overflow:hidden}
+.hero .bol{position:absolute;right:-40px;bottom:-50px;width:200px;height:200px;border-radius:50%;background:var(--basis);opacity:.55}
+.hero > *:not(.bol){position:relative}
+.feiten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.feit{background:#fff;border-radius:14px;padding:10px 12px;font-size:14px}
+.feit b{display:block;font-size:20px}
+@media (max-width:520px){.feiten{grid-template-columns:1fr}.feit{display:flex;gap:10px;align-items:center}.feit b{font-size:18px}}
+
+.knop{border:0;border-radius:99px;padding:12px 24px;font-weight:600;cursor:pointer;background:var(--tekst);color:#fff;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .1s,opacity .2s}
+.knop:hover{transform:translateY(-1px)}
+.knop:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.knop.oranje{background:var(--oranje)}
+.knop.licht{background:var(--vlak);color:var(--tekst)}
+.knop.klein{padding:7px 14px;font-size:14px}
+.terug{background:none;border:0;cursor:pointer;color:var(--zacht);padding:8px 4px;font-size:15px}
+.terug:hover{color:var(--tekst)}
+.terug:disabled{visibility:hidden}
+
+.opties{display:grid;gap:10px;margin-top:16px}
+.opties.twee{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.opties.twee{grid-template-columns:1fr;gap:7px}.opties.twee .optie{padding:9px 12px}.opties.twee .ico{font-size:20px}}
+.optie{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:2px solid var(--lijn);background:#fff;border-radius:16px;padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.optie:hover{border-color:var(--basis)}
+.optie.aan{border-color:var(--basis);background:var(--l-geel)}
+.optie .ico{font-size:24px;width:32px;text-align:center;flex:none}
+.optie b{display:block;font-weight:600;line-height:1.3}
+.optie small{display:block;color:var(--zacht);font-size:13px;line-height:1.35}
+.optie.uit{opacity:.4}
+
+.stelling{font-size:clamp(20px,4.4vw,27px);font-weight:600;line-height:1.3;margin:4px 0 20px}
+.schaal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.schaal button{border:2px solid var(--lijn);background:#fff;border-radius:16px;padding:14px 4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;line-height:1.2;transition:border-color .15s,background .15s}
+.schaal button span{font-size:30px;line-height:1}
+.schaal button:hover{border-color:var(--basis)}
+.schaal button.aan{border-color:var(--basis);background:var(--l-geel);font-weight:600}
+@media (max-width:420px){.schaal{gap:5px}.schaal button{font-size:11px;padding:10px 2px 8px}.schaal button span{font-size:24px}}
+
+.cijfers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px;max-width:460px}
+.cijfers button{aspect-ratio:1;border:2px solid var(--lijn);background:#fff;border-radius:16px;font-size:24px;font-weight:600;cursor:pointer}
+.cijfers button:hover{border-color:var(--basis)}
+.cijfers button.aan{background:var(--basis);border-color:var(--basis);color:#fff}
+
+textarea{width:100%;min-height:150px;border:1.5px solid var(--lijn);border-radius:14px;padding:12px 14px;margin-top:12px;resize:vertical;outline:none;line-height:1.5}
+textarea:focus{border-color:var(--basis)}
+.tekens{font-size:12px;color:var(--zacht);text-align:right;margin-top:4px}
+.melding{background:var(--l-zalm);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:12px}
+
+@media (max-height:640px){
+  .top{padding-top:8px}
+  h1{font-size:28px} h2{font-size:20px}
+  .hero{padding:20px 20px 18px}
+  .optie{padding:9px 12px}
+  .schaal button{padding:9px 2px 7px}
+  textarea{min-height:110px}
+  .cijfers{max-width:360px;gap:8px}
+  #navbar .rij{padding:8px 16px}
+}
+
+/* ---------- docentkant ---------- */
+body.docent{background:#F6F4EF}
+.dk{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+.dk-kop{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.dk-kop h1{font-size:26px;margin:0;flex:1}
+.blok{background:#fff;border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.blok h2{font-size:18px;margin:0 0 12px}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.raster .blok{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.filters label{font-size:13px;font-weight:500;display:flex;flex-direction:column;gap:3px}
+.knop.wis{background:#fff;color:var(--d-oranje);border:1.5px solid var(--m-zalm)}
+.knop.wis:hover{background:var(--l-zalm)}
+.filters select,.filters input,.login input{border:1.5px solid var(--lijn);border-radius:10px;padding:8px 10px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--vlak);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:28px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--zacht)}
+.links{display:grid;gap:8px}
+.link{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.link code{background:var(--vlak);border-radius:8px;padding:6px 10px;font-size:13px;flex:1;min-width:220px;word-break:break-all}
+.link b{width:80px;font-size:14px}
+
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 46px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--lijn);font-size:14px}
+.st:last-child{border-bottom:0}
+.stapel{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--vlak)}
+.stapel i{display:block;height:100%}
+.gem{font-weight:600;text-align:right}
+.legenda{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--zacht);margin-bottom:8px}
+.legenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--k)}
+@media (max-width:640px){.st{grid-template-columns:minmax(0,1fr) 46px}.st .stapel{grid-column:1/-1;grid-row:2}}
+
+.balk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.balk .spoor{height:14px;background:var(--vlak);border-radius:99px;overflow:hidden}
+.balk .spoor i{display:block;height:100%;background:var(--basis);border-radius:99px}
+.balk em{font-style:normal;color:var(--zacht);text-align:right;font-size:13px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1.5px solid var(--lijn);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px}
+.tabs button.aan{background:var(--tekst);border-color:var(--tekst);color:#fff}
+.reactie{border:1.5px solid var(--lijn);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.reactie .meta{font-size:12px;color:var(--zacht);display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.reactie .meta .weg{margin-left:auto;background:none;border:0;color:var(--zacht);cursor:pointer;font-size:12px}
+.reactie .meta .weg:hover{color:var(--d-oranje)}
+.reactie p{margin:0;white-space:pre-wrap}
+.chip{background:var(--vlak);border-radius:99px;padding:1px 9px}
+.leeg{color:var(--zacht);font-size:14px}
+.login{max-width:420px;margin:40px auto}
+.login label{display:block;font-size:13px;font-weight:500;margin-top:10px}
+.login input{width:100%;margin-top:3px}
+</style>
+<style>
+.nvt{margin-top:10px;width:100%;border:2px dashed var(--lijn);background:#fff;border-radius:14px;padding:10px;cursor:pointer;color:var(--zacht);font-size:14px}
+.nvt:hover{border-color:var(--basis)}
+.nvt.aan{border-style:solid;border-color:var(--basis);background:var(--l-geel);color:var(--tekst);font-weight:600}
+input.naam{width:100%;border:1.5px solid var(--lijn);border-radius:14px;padding:12px 14px;margin-top:12px;outline:none;font-size:17px}
+input.naam:focus{border-color:var(--basis)}
+.groepkop{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--d-oker);margin:16px 0 2px}
+.groepkop:first-child{margin-top:0}
+.st small{display:block;color:var(--zacht);font-size:12px}
+@media (max-height:640px){.nvt{padding:7px;margin-top:7px}}
+@media (max-width:560px){.opties.twee.woorden{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opties.woorden .optie{gap:7px;padding:9px 9px}.opties.woorden .ico{width:22px;font-size:18px}.opties.woorden b{font-size:14px;overflow-wrap:anywhere}}
+</style>
+</head>
+<body class="student">
+
+<!-- ======== INVULLEN ======== -->
+<div id="student">
+  <header class="top">
+    <div class="logo" aria-label="Ter AA"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136.12 60.18" fill="currentColor" fill-rule="evenodd"><path d="M136.02 41.34L131.17 29.63C131.03 29.30 130.65 29.17 130.34 29.35C128.32 30.49 126.26 31.55 124.14 32.54L113.75 0.68C113.62 0.27 113.23 0.00 112.80 0.00L98.95 0.00C98.52 0.00 98.14 0.27 98.00 0.68L82.62 47.82L82.62 47.83L67.23 0.68C67.10 0.27 66.71 0.00 66.29 0.00L52.43 0.00C52.00 0.00 51.62 0.27 51.48 0.68L38.39 40.81C38.39 40.81 38.39 40.81 38.38 40.81C36.39 40.79 33.69 40.67 30.72 40.34C30.42 40.31 30.14 40.51 30.08 40.81L27.72 53.23C27.66 53.52 27.86 53.79 28.15 53.82C30.07 54.04 32.02 54.21 33.97 54.33C33.97 54.33 33.98 54.33 33.97 54.33L32.06 60.18C32.06 60.18 32.06 60.18 32.06 60.18L48.12 60.18C48.12 60.18 48.12 60.18 48.12 60.18C48.97 57.18 49.86 54.04 49.86 54.04C55.95 53.47 62.00 52.34 67.90 50.68C67.89 50.68 69.33 55.79 70.57 60.18L70.58 60.18L94.65 60.18L94.66 60.18C95.42 57.47 96.39 54.04 96.39 54.04C102.49 53.47 108.53 52.34 114.43 50.68C114.43 50.68 115.90 55.91 117.11 60.18L133.17 60.18L128.42 45.63C130.94 44.51 133.40 43.28 135.80 41.96C136.03 41.84 136.12 41.57 136.02 41.34M53.88 39.75L59.35 20.33C59.35 20.32 59.35 20.32 59.35 20.33L64.18 37.50C64.19 37.51 64.18 37.51 64.18 37.51C62.34 38.09 57.83 39.15 53.88 39.75C53.88 39.75 53.88 39.75 53.88 39.75M100.41 39.75L105.88 20.32L110.72 37.51C108.88 38.09 104.36 39.15 100.41 39.75"/><path d="M4.20 29.70C3.54 29.15 3.13 28.55 2.98 27.89C2.82 27.24 2.74 26.51 2.74 25.72L2.74 22.39L2.74 19.14L1.36 19.14L0.00 19.14L0.00 16.23L1.38 16.23L2.74 16.23L2.74 14.41L2.74 12.62L2.74 12.27L5.95 12.27L5.95 12.81L5.95 14.55L5.95 16.23L7.88 16.23L9.76 16.23L9.76 19.14L7.85 19.14L5.95 19.14L5.95 20.75L5.95 22.33L5.95 23.47L5.95 24.59L5.95 24.64C5.95 25.24 5.99 25.74 6.05 26.14C6.12 26.54 6.29 26.88 6.56 27.17C6.84 27.46 7.26 27.61 7.85 27.61C8.41 27.61 9.02 27.45 9.66 27.14L9.76 27.09L9.76 29.97C9.43 30.16 9.04 30.29 8.60 30.39C8.16 30.48 7.70 30.52 7.20 30.52C5.85 30.52 4.85 30.25 4.20 29.70"/><path d="M13.91 29.61C12.81 29.01 11.96 28.15 11.35 27.05C10.73 25.95 10.42 24.67 10.42 23.23C10.42 21.82 10.72 20.55 11.32 19.43C11.92 18.31 12.74 17.43 13.80 16.79C14.85 16.15 16.04 15.83 17.37 15.83C18.53 15.83 19.62 16.09 20.62 16.61C21.63 17.14 22.44 17.95 23.08 19.05C23.71 20.16 24.02 21.53 24.02 23.18L24.02 24.07L13.69 24.07C13.77 24.82 13.99 25.46 14.36 25.99C14.72 26.52 15.18 26.92 15.73 27.20C16.28 27.47 16.89 27.61 17.57 27.61C18.35 27.61 19.05 27.40 19.66 26.99C20.28 26.57 20.73 25.98 21.03 25.22L24.10 26.41C23.60 27.64 22.78 28.64 21.63 29.39C20.49 30.15 19.14 30.52 17.60 30.52C16.23 30.52 15.01 30.22 13.91 29.61M20.14 19.95C19.82 19.49 19.42 19.17 18.93 18.97C18.44 18.77 17.91 18.67 17.35 18.67C16.72 18.67 16.16 18.79 15.68 19.04C15.20 19.29 14.80 19.65 14.49 20.11C14.19 20.58 13.98 21.10 13.86 21.68L20.71 21.68C20.64 20.98 20.45 20.41 20.14 19.95"/><path d="M26.11 16.23L29.27 16.23L29.27 16.65L29.27 17.58L29.27 18.49L29.37 18.49C29.75 17.70 30.29 17.05 30.98 16.56C31.67 16.07 32.46 15.83 33.36 15.83C33.84 15.83 34.33 15.92 34.76 16.09L34.14 19.64C33.83 19.56 33.31 19.51 33.05 19.51C32.08 19.51 31.31 19.74 30.75 20.24C30.20 20.75 29.82 21.34 29.62 22.06C29.42 22.78 29.32 23.52 29.32 24.42L29.32 24.52L29.32 30.10L26.11 30.10L26.11 16.23"/></svg></div>
+    <div class="voortgang" aria-hidden="true"><i id="balk"></i></div>
+  </header>
+  <main id="scherm"></main>
+  <nav id="navbar"><div class="rij">
+    <button class="terug" id="terug">← Terug</button>
+    <span class="teller" id="teller"></span>
+    <button class="knop" id="verder">Volgende →</button>
+  </div></nav>
+</div>
+
+<!-- ======== RESULTATEN ======== -->
+<div id="docent" hidden>
+  <div class="dk">
+    <div class="dk-kop">
+      <div class="logo" aria-label="Ter AA"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136.12 60.18" fill="currentColor" fill-rule="evenodd"><path d="M136.02 41.34L131.17 29.63C131.03 29.30 130.65 29.17 130.34 29.35C128.32 30.49 126.26 31.55 124.14 32.54L113.75 0.68C113.62 0.27 113.23 0.00 112.80 0.00L98.95 0.00C98.52 0.00 98.14 0.27 98.00 0.68L82.62 47.82L82.62 47.83L67.23 0.68C67.10 0.27 66.71 0.00 66.29 0.00L52.43 0.00C52.00 0.00 51.62 0.27 51.48 0.68L38.39 40.81C38.39 40.81 38.39 40.81 38.38 40.81C36.39 40.79 33.69 40.67 30.72 40.34C30.42 40.31 30.14 40.51 30.08 40.81L27.72 53.23C27.66 53.52 27.86 53.79 28.15 53.82C30.07 54.04 32.02 54.21 33.97 54.33C33.97 54.33 33.98 54.33 33.97 54.33L32.06 60.18C32.06 60.18 32.06 60.18 32.06 60.18L48.12 60.18C48.12 60.18 48.12 60.18 48.12 60.18C48.97 57.18 49.86 54.04 49.86 54.04C55.95 53.47 62.00 52.34 67.90 50.68C67.89 50.68 69.33 55.79 70.57 60.18L70.58 60.18L94.65 60.18L94.66 60.18C95.42 57.47 96.39 54.04 96.39 54.04C102.49 53.47 108.53 52.34 114.43 50.68C114.43 50.68 115.90 55.91 117.11 60.18L133.17 60.18L128.42 45.63C130.94 44.51 133.40 43.28 135.80 41.96C136.03 41.84 136.12 41.57 136.02 41.34M53.88 39.75L59.35 20.33C59.35 20.32 59.35 20.32 59.35 20.33L64.18 37.50C64.19 37.51 64.18 37.51 64.18 37.51C62.34 38.09 57.83 39.15 53.88 39.75C53.88 39.75 53.88 39.75 53.88 39.75M100.41 39.75L105.88 20.32L110.72 37.51C108.88 38.09 104.36 39.15 100.41 39.75"/><path d="M4.20 29.70C3.54 29.15 3.13 28.55 2.98 27.89C2.82 27.24 2.74 26.51 2.74 25.72L2.74 22.39L2.74 19.14L1.36 19.14L0.00 19.14L0.00 16.23L1.38 16.23L2.74 16.23L2.74 14.41L2.74 12.62L2.74 12.27L5.95 12.27L5.95 12.81L5.95 14.55L5.95 16.23L7.88 16.23L9.76 16.23L9.76 19.14L7.85 19.14L5.95 19.14L5.95 20.75L5.95 22.33L5.95 23.47L5.95 24.59L5.95 24.64C5.95 25.24 5.99 25.74 6.05 26.14C6.12 26.54 6.29 26.88 6.56 27.17C6.84 27.46 7.26 27.61 7.85 27.61C8.41 27.61 9.02 27.45 9.66 27.14L9.76 27.09L9.76 29.97C9.43 30.16 9.04 30.29 8.60 30.39C8.16 30.48 7.70 30.52 7.20 30.52C5.85 30.52 4.85 30.25 4.20 29.70"/><path d="M13.91 29.61C12.81 29.01 11.96 28.15 11.35 27.05C10.73 25.95 10.42 24.67 10.42 23.23C10.42 21.82 10.72 20.55 11.32 19.43C11.92 18.31 12.74 17.43 13.80 16.79C14.85 16.15 16.04 15.83 17.37 15.83C18.53 15.83 19.62 16.09 20.62 16.61C21.63 17.14 22.44 17.95 23.08 19.05C23.71 20.16 24.02 21.53 24.02 23.18L24.02 24.07L13.69 24.07C13.77 24.82 13.99 25.46 14.36 25.99C14.72 26.52 15.18 26.92 15.73 27.20C16.28 27.47 16.89 27.61 17.57 27.61C18.35 27.61 19.05 27.40 19.66 26.99C20.28 26.57 20.73 25.98 21.03 25.22L24.10 26.41C23.60 27.64 22.78 28.64 21.63 29.39C20.49 30.15 19.14 30.52 17.60 30.52C16.23 30.52 15.01 30.22 13.91 29.61M20.14 19.95C19.82 19.49 19.42 19.17 18.93 18.97C18.44 18.77 17.91 18.67 17.35 18.67C16.72 18.67 16.16 18.79 15.68 19.04C15.20 19.29 14.80 19.65 14.49 20.11C14.19 20.58 13.98 21.10 13.86 21.68L20.71 21.68C20.64 20.98 20.45 20.41 20.14 19.95"/><path d="M26.11 16.23L29.27 16.23L29.27 16.65L29.27 17.58L29.27 18.49L29.37 18.49C29.75 17.70 30.29 17.05 30.98 16.56C31.67 16.07 32.46 15.83 33.36 15.83C33.84 15.83 34.33 15.92 34.76 16.09L34.14 19.64C33.83 19.56 33.31 19.51 33.05 19.51C32.08 19.51 31.31 19.74 30.75 20.24C30.20 20.75 29.82 21.34 29.62 22.06C29.42 22.78 29.32 23.52 29.32 24.42L29.32 24.52L29.32 30.10L26.11 30.10L26.11 16.23"/></svg></div>
+      <h1>Feedback van collega's</h1>
+      <button class="knop licht klein" id="uitloggen" hidden>Uitloggen</button>
+    </div>
+
+    <div id="d-login" class="blok login" hidden>
+      <h2>Inloggen</h2>
+      <p class="hint">Gebruik hetzelfde beheerdersaccount als bij Veeg &amp; Deel.</p>
+      <form id="loginform">
+        <label>E-mailadres<input type="email" id="l-email" autocomplete="username" required></label>
+        <label>Wachtwoord<input type="password" id="l-ww" autocomplete="current-password" required></label>
+        <p class="melding" id="l-fout" hidden></p>
+        <p style="margin-top:14px"><button class="knop" type="submit">Inloggen</button></p>
+      </form>
+    </div>
+    <p id="d-laden" class="leeg">Bezig met laden…</p>
+
+    <div id="d-inhoud" hidden>
+      <div class="blok">
+        <h2>Link voor collega's</h2>
+        <div class="links" id="links"></div>
+      </div>
+
+      <div class="blok">
+        <div class="filters">
+          <label>Vanaf<input type="date" id="f-van"></label>
+          <label>Tot en met<input type="date" id="f-tot"></label>
+          <button class="knop licht klein" id="f-wis">Filters wissen</button>
+          <span style="flex:1"></span>
+          <button class="knop klein" id="csv">⬇ Download als Excel (CSV)</button>
+          <button class="knop klein wis" id="wis-alles">🗑 Reacties wissen…</button>
+        </div>
+      </div>
+
+      <div class="blok"><div class="kpis" id="kpis"></div></div>
+
+      <div class="blok">
+        <h2>Stellingen</h2>
+        <div class="legenda">
+          <span style="--k:var(--l1)">Helemaal oneens</span><span style="--k:var(--l2)">Oneens</span><span style="--k:var(--l3)">Neutraal</span><span style="--k:var(--l4)">Eens</span><span style="--k:var(--l5)">Helemaal eens</span>
+          <span style="--k:transparent">Gemiddelde: 1 = helemaal oneens, 5 = helemaal eens ("kan ik niet beoordelen" telt niet mee)</span>
+        </div>
+        <div id="stellingen"></div>
+      </div>
+
+      <div class="raster" id="keuzes"></div>
+
+      <div class="blok" style="margin-top:16px">
+        <h2>Open antwoorden</h2>
+        <div class="tabs" id="tabs"></div>
+        <div id="open"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, query, orderBy, limit, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+
+// Zelfde Firebase-project als Veeg & Deel; antwoorden komen in de collectie "collegafeedback".
+const firebaseConfig = {
+  apiKey: "AIzaSyCqrds7EVn1Vm2RyfLFAe5LFALGnnKcLek",
+  authDomain: "veeg-en-deel.firebaseapp.com",
+  projectId: "veeg-en-deel",
+  storageBucket: "veeg-en-deel.firebasestorage.app",
+  messagingSenderId: "1062103866731",
+  appId: "1:1062103866731:web:98dfb187a9c95fee45802e"
+};
+const BEHEERDER_UID = "9Ho2waJCQwYvrWlq9D7zvpAeam52";
+const COLLECTIE = "collegafeedback";
+const MAX_TEKST = 2000;
+const MAX_NAAM = 60;
+
+// ================= VRAGEN (hier aanpassen) =================
+const SCHAAL = [["😣","Helemaal oneens"],["🙁","Oneens"],["😐","Neutraal"],["🙂","Eens"],["😄","Helemaal eens"]];
+const DOCENT = "Marcel als docent", COLLEGA = "Marcel als collega";
+const VRAGEN = [
+  {id:"s1", type:"stelling", groep:DOCENT, kort:"Goed contact met studenten", titel:"Marcel heeft goed contact met studenten."},
+  {id:"s2", type:"stelling", groep:DOCENT, kort:"Voldoende vakkennis", titel:"Marcel heeft voldoende vakkennis."},
+  {id:"s3", type:"stelling", groep:DOCENT, kort:"Eigentijdse lesmaterialen en werkvormen", titel:"Marcel gebruikt eigentijdse lesmaterialen en werkvormen, bijvoorbeeld digitale tools en AI."},
+  {id:"s4", type:"stelling", groep:DOCENT, kort:"Inzet voor begeleiding (SLB, BPV)", titel:"Marcel zet zich in voor de begeleiding van studenten, bijvoorbeeld bij SLB en BPV."},
+  {id:"s5", type:"stelling", groep:DOCENT, kort:"Werkt aan eigen professionele ontwikkeling", titel:"Marcel werkt zichtbaar aan de eigen professionele ontwikkeling."},
+  {id:"s6", type:"stelling", groep:COLLEGA, kort:"Goed bereikbaar, reageert op tijd", titel:"Marcel is goed bereikbaar en reageert op tijd."},
+  {id:"s7", type:"stelling", groep:COLLEGA, kort:"Komt afspraken na", titel:"Marcel komt afspraken na."},
+  {id:"s8", type:"stelling", groep:COLLEGA, kort:"Deelt kennis en lesmateriaal", titel:"Marcel deelt kennis en lesmateriaal met collega's."},
+  {id:"s9", type:"stelling", groep:COLLEGA, kort:"Denkt mee, draagt bij aan het team", titel:"Marcel denkt mee en draagt actief bij aan het team, bijvoorbeeld in overleggen, projecten en onderwijsontwikkeling."},
+  {id:"s10", type:"stelling", groep:COLLEGA, kort:"Staat open voor feedback en ideeën", titel:"Marcel staat open voor feedback en voor andere ideeën."},
+  {id:"s11", type:"stelling", groep:COLLEGA, kort:"Samenwerking verloopt prettig", titel:"De samenwerking met Marcel verloopt prettig."},
+  {id:"kwaliteiten", type:"multi", max:3, kort:"Welke woorden passen het best bij Marcel?", titel:"Welke woorden passen het best bij Marcel?", sub:"Kies er maximaal 3.", opties:[
+    ["betrokken","🤝","Betrokken"], ["creatief","🎨","Creatief"], ["behulpzaam","🙋","Behulpzaam"], ["betrouwbaar","🔒","Betrouwbaar"],
+    ["vernieuwend","🚀","Vernieuwend"], ["enthousiast","🔥","Enthousiast"], ["rustig","🧘","Rustig"], ["kritisch","🔍","Kritisch"],
+    ["georganiseerd","🗂️","Georganiseerd"], ["geduldig","⏳","Geduldig"], ["direct","🎯","Direct"], ["humor","😄","Humor"]]},
+  {id:"groei", type:"multi", max:2, kort:"Waar kan Marcel zich nog in ontwikkelen?", titel:"Waar kan Marcel zich nog verder in ontwikkelen?", sub:"Kies er maximaal 2.", opties:[
+    ["communicatie","💬","Communicatie en afstemming"], ["planning","📅","Planning en deadlines"],
+    ["grenzen","✋","Grenzen stellen / nee zeggen"], ["kennisdelen","📚","Kennis delen met het team"],
+    ["samenwerken","👥","Samenwerken in het team"], ["didactiek","🧑‍🏫","Didactiek"],
+    ["klassenmanagement","🏫","Klassenmanagement"], ["administratie","🗃️","Administratie en registratie"],
+    ["weetniet","❓","Weet ik niet"]]},
+  {id:"cijfer", type:"cijfer", kort:"Cijfer samenwerking", titel:"Welk cijfer geef je de samenwerking met Marcel?"},
+  {id:"top", type:"open", verplicht:true, kort:"Top", titel:"Top: wat waardeer je het meest aan Marcel als docent of collega?", sub:""},
+  {id:"tip", type:"open", verplicht:true, kort:"Tip", titel:"Tip: wat zou Marcel anders of beter kunnen doen?", sub:"Een concreet voorbeeld helpt."},
+  {id:"advies", type:"open", verplicht:false, kort:"Advies komend jaar", titel:"Wat zou je Marcel aanraden om het komende jaar op te pakken of juist vast te houden?", sub:"Deze vraag mag je overslaan."},
+  {id:"naam", type:"naam", kort:"Naam", titel:"Wil je je naam achterlaten?", sub:"Dat hoeft niet: je mag ook anoniem blijven. Laat het veld dan leeg."}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ================= FIREBASE =================
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const fs = getFirestore(app);
+const eersteGebruiker = new Promise(klaar => { const uit = onAuthStateChanged(auth, u => { uit(); klaar(u); }); });
+async function zorgVoorLogin(){
+  const u = auth.currentUser || await eersteGebruiker;
+  if (u) return u;
+  return (await signInAnonymously(auth)).user;
+}
+
+// ================= INVULLEN =================
+const S = { stap: 0, antw: {}, bezig: false, fout: "" };
+const LIJST = VRAGEN;
+const N = LIJST.length;
+
+function beantwoord(v){
+  const a = S.antw[v.id];
+  if (v.type === "naam") return true;
+  if (v.type === "open") return !v.verplicht || (a || "").trim().length >= 2;
+  if (v.type === "multi") return Array.isArray(a) && a.length > 0;
+  return a !== undefined && a !== null;
+}
+
+function tekenStudent(){
+  const m = $("scherm");
+  $("balk").style.width = (Math.min(S.stap, N) / N * 100) + "%";
+  const terug = $("terug"), verder = $("verder"), teller = $("teller");
+  $("navbar").hidden = false;
+
+  if (S.stap === 0){
+    const al = laatstVerstuurd();
+    m.innerHTML = `<div class="binnen"><div class="hero"><div class="bol"></div>
+      <span class="label">Het goede gesprek</span>
+      <h1>Hoe ervaar jij mij als docent en collega?</h1>
+      <p>Binnenkort heb ik mijn goede gesprek met mijn onderwijsmanager. Ter voorbereiding haal ik graag feedback op bij collega's. Eerlijke feedback helpt me het meest, dus ook kritische punten zijn welkom.</p>
+      <div class="feiten">
+        <div class="feit"><b>🕶️</b>Anoniem, je naam is optioneel</div>
+        <div class="feit"><b>⏱️</b>Klaar in ±5 minuten</div>
+        <div class="feit"><b>👆</b>Vooral klikken</div>
+      </div></div>
+      ${al ? `<p class="melding">Je hebt op dit apparaat al feedback gegeven (${al}). Je kunt het formulier nog een keer invullen als je wilt.</p>` : ""}</div>`;
+    terug.disabled = true; teller.textContent = "";
+    verder.disabled = false; verder.textContent = "Start →"; verder.className = "knop oranje";
+    return;
+  }
+  if (S.stap > N){
+    m.innerHTML = `<div class="binnen" style="text-align:center"><div style="font-size:64px">🙏</div>
+      <h1>Dankjewel!</h1><p>Je feedback is verstuurd. Fijn dat je de tijd hebt genomen.</p>
+      <p class="hint">Je kunt dit venster nu sluiten.</p></div>`;
+    $("navbar").hidden = true;
+    return;
+  }
+
+  const v = LIJST[S.stap - 1];
+  const a = S.antw[v.id];
+  let h = `<div class="binnen">`;
+  if (v.type === "stelling"){
+    h += `<span class="label">${esc(v.groep)}</span>
+      <p class="hint" style="margin:0">Hoe eens ben je het met deze uitspraak?</p>
+      <div class="stelling">${esc(v.titel)}</div>
+      <div class="schaal">${SCHAAL.map(([e,t],i) => `<button data-w="${i+1}" class="${a === i+1 ? "aan" : ""}"><span>${e}</span>${t}</button>`).join("")}</div>
+      <button class="nvt ${a === 0 ? "aan" : ""}" data-w="0">Kan ik niet beoordelen</button>`;
+  } else if (v.type === "multi"){
+    const gekozen = a || [];
+    const vol = gekozen.length >= v.max;
+    h += `<h2>${esc(v.titel)}</h2>${v.sub ? `<p class="hint">${esc(v.sub)}</p>` : ""}
+      <div class="opties twee ${v.opties.length > 9 ? "woorden" : ""}">${v.opties.map(([w,ico,t]) => {
+        const aan = gekozen.includes(w);
+        return `<button class="optie ${aan ? "aan" : ""} ${vol && !aan ? "uit" : ""}" data-w="${w}"><span class="ico">${ico}</span><span><b>${esc(t)}</b></span></button>`;
+      }).join("")}</div>`;
+  } else if (v.type === "cijfer"){
+    h += `<h2>${esc(v.titel)}</h2><p class="hint">1 = heel slecht, 10 = uitstekend</p>
+      <div class="cijfers">${[1,2,3,4,5,6,7,8,9,10].map(c => `<button data-w="${c}" class="${a === c ? "aan" : ""}">${c}</button>`).join("")}</div>`;
+  } else if (v.type === "open"){
+    h += `<h2>${esc(v.titel)}</h2><p class="hint">${esc(v.sub || "")}</p>
+      <textarea id="tekst" maxlength="${MAX_TEKST}" placeholder="Typ hier je antwoord…">${esc(a || "")}</textarea>
+      <div class="tekens" id="tekens"></div>`;
+  } else if (v.type === "naam"){
+    h += `<h2>${esc(v.titel)}</h2><p class="hint">${esc(v.sub)}</p>
+      <input class="naam" id="tekst" maxlength="${MAX_NAAM}" placeholder="Je naam (optioneel)" value="${esc(a || "")}" autocomplete="name">`;
+  }
+  if (S.fout) h += `<p class="melding">${esc(S.fout)}</p>`;
+  h += `</div>`;
+  m.innerHTML = h;
+  m.scrollTop = 0;
+
+  terug.disabled = false;
+  teller.textContent = `Vraag ${S.stap} van ${N}`;
+  const laatste = S.stap === N;
+  verder.textContent = laatste ? (S.bezig ? "Versturen…" : "Versturen ✓") : "Volgende →";
+  verder.className = laatste ? "knop oranje" : "knop";
+  verder.disabled = !beantwoord(v) || S.bezig;
+
+  if (v.type === "open" || v.type === "naam"){
+    const ta = $("tekst");
+    const tel = () => { if ($("tekens")) $("tekens").textContent = `${ta.value.length} / ${MAX_TEKST}`; };
+    tel();
+    ta.addEventListener("input", () => { S.antw[v.id] = ta.value; verder.disabled = !beantwoord(v) || S.bezig; tel(); });
+    if (matchMedia("(pointer:fine)").matches) ta.focus();
+  } else {
+    m.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => kies(v, b.dataset.w)));
+  }
+}
+
+function kies(v, w){
+  if (v.type === "multi"){
+    const lijst = [...(S.antw[v.id] || [])];
+    const i = lijst.indexOf(w);
+    if (i >= 0) lijst.splice(i, 1);
+    else if (lijst.length < v.max) lijst.push(w);
+    S.antw[v.id] = lijst;
+    tekenStudent();
+    return;
+  }
+  const eerder = S.antw[v.id];
+  S.antw[v.id] = Number(w);
+  tekenStudent();
+  if (eerder === undefined) setTimeout(() => { if (LIJST[S.stap - 1] === v) volgende(); }, 280);
+}
+
+function volgende(){
+  S.fout = "";
+  if (S.stap === N) return verstuur();
+  S.stap++;
+  tekenStudent();
+}
+function vorige(){ S.fout = ""; if (S.stap > 0){ S.stap--; tekenStudent(); } }
+
+async function verstuur(){
+  if (S.bezig) return;
+  S.bezig = true; tekenStudent();
+  const data = { at: Date.now(), versie: 1 };
+  for (const v of VRAGEN){
+    const a = S.antw[v.id];
+    if (v.type === "open") data[v.id] = String(a || "").trim().slice(0, MAX_TEKST);
+    else if (v.type === "naam") data[v.id] = String(a || "").trim().slice(0, MAX_NAAM);
+    else if (v.type === "multi") data[v.id] = a || [];
+    else data[v.id] = a;
+  }
+  try {
+    await zorgVoorLogin();
+    await addDoc(collection(fs, COLLECTIE), data);
+    try { localStorage.setItem("collegafeedback_verstuurd", String(Date.now())); } catch(e){}
+    S.bezig = false; S.stap = N + 1; tekenStudent();
+  } catch (e){
+    console.error(e);
+    S.bezig = false;
+    S.fout = "Versturen lukte niet. Controleer je internetverbinding en probeer het opnieuw.";
+    tekenStudent();
+  }
+}
+function laatstVerstuurd(){
+  try {
+    const t = Number(localStorage.getItem("collegafeedback_verstuurd"));
+    if (!t || Date.now() - t > 1000*60*60*24*30) return "";
+    return new Date(t).toLocaleDateString("nl-NL", {day:"numeric", month:"long"});
+  } catch(e){ return ""; }
+}
+
+$("verder").addEventListener("click", () => { if (S.stap === 0) { S.stap = 1; tekenStudent(); } else volgende(); });
+$("terug").addEventListener("click", vorige);
+document.addEventListener("keydown", e => {
+  if (!$("student").hidden && e.key === "Enter" && !e.shiftKey && e.target.tagName !== "TEXTAREA" && !$("verder").disabled && !$("navbar").hidden){ e.preventDefault(); $("verder").click(); }
+});
+
+// ================= RESULTATEN =================
+const D = { reacties: [], stop: null, tab: "top" };
+
+function vraag(id){ return VRAGEN.find(v => v.id === id); }
+function optieLabel(id, w){ const o = (vraag(id).opties || []).find(o => o[0] === w); return o ? o[2] : w; }
+function datumDag(ms){ return new Date(ms).toLocaleDateString("nl-NL", {day:"numeric", month:"short", year:"numeric"}); }
+
+function gefilterd(){
+  const van = $("f-van").value ? new Date($("f-van").value + "T00:00").getTime() : -Infinity;
+  const tot = $("f-tot").value ? new Date($("f-tot").value + "T23:59:59").getTime() : Infinity;
+  return D.reacties.filter(r => r.at >= van && r.at <= tot);
+}
+
+function tekenDocent(){
+  const lijst = gefilterd();
+  const n = lijst.length;
+  const gem = (arr) => arr.length ? arr.reduce((a,b)=>a+b,0) / arr.length : null;
+  const f1 = x => x === null ? "–" : x.toFixed(1).replace(".", ",");
+  const stelGem = groep => gem(lijst.flatMap(r => VRAGEN.filter(v => v.groep === groep).map(v => r[v.id])).filter(x => x >= 1 && x <= 5));
+
+  const cijfers = lijst.map(r => r.cijfer).filter(Number.isFinite);
+  $("kpis").innerHTML = `
+    <div class="kpi"><b>${n}</b><span>reacties${n !== D.reacties.length ? ` (van ${D.reacties.length})` : ""}</span></div>
+    <div class="kpi"><b>${f1(gem(cijfers))}</b><span>gemiddeld cijfer samenwerking</span></div>
+    <div class="kpi"><b>${f1(stelGem(DOCENT))}</b><span>gem. stellingen als docent (1–5)</span></div>
+    <div class="kpi"><b>${f1(stelGem(COLLEGA))}</b><span>gem. stellingen als collega (1–5)</span></div>`;
+
+  let html = "", groep = "";
+  for (const v of VRAGEN.filter(v => v.type === "stelling")){
+    if (v.groep !== groep){ groep = v.groep; html += `<div class="groepkop">${esc(groep)}</div>`; }
+    const w = lijst.map(r => r[v.id]).filter(x => x >= 1 && x <= 5);
+    const nvt = lijst.filter(r => r[v.id] === 0).length;
+    const tel = [1,2,3,4,5].map(k => w.filter(x => x === k).length);
+    const seg = tel.map((c,i) => c ? `<i style="width:${c / w.length * 100}%;background:var(--l${i+1})" title="${SCHAAL[i][1]}: ${c}"></i>` : "").join("");
+    html += `<div class="st"><span title="${esc(v.titel)}">${esc(v.kort)}${nvt ? `<small>${nvt}× kan ik niet beoordelen</small>` : ""}</span><div class="stapel">${seg}</div><span class="gem">${f1(gem(w))}</span></div>`;
+  }
+  $("stellingen").innerHTML = html;
+
+  const balken = (rijen, totaal) => rijen.map(([label, c]) => `<div class="balk"><span>${esc(label)}</span><span class="spoor"><i style="width:${totaal ? c / totaal * 100 : 0}%"></i></span><em>${c} · ${totaal ? Math.round(c / totaal * 100) : 0}%</em></div>`).join("");
+  const keuzeBlok = (id, titel) => {
+    const v = vraag(id);
+    const rijen = v.opties.map(([w,,t]) => [t, lijst.filter(r => (r[id] || []).includes(w)).length]).sort((a,b) => b[1] - a[1]);
+    return `<div class="blok"><h2>${esc(titel)}</h2>${n ? balken(rijen, n) : `<p class="leeg">Nog geen reacties.</p>`}</div>`;
+  };
+  const cijferRijen = [10,9,8,7,6,5,4,3,2,1].map(c => [String(c), cijfers.filter(x => x === c).length]);
+  $("keuzes").innerHTML =
+    keuzeBlok("kwaliteiten", "Welke woorden passen bij mij? (max. 3 per collega)") +
+    keuzeBlok("groei", "Waar kan ik me nog in ontwikkelen? (max. 2 per collega)") +
+    `<div class="blok"><h2>Cijfer samenwerking</h2>${n ? balken(cijferRijen, cijfers.length) : `<p class="leeg">Nog geen reacties.</p>`}</div>`;
+
+  const open = VRAGEN.filter(v => v.type === "open");
+  $("tabs").innerHTML = open.map(v => {
+    const c = lijst.filter(r => (r[v.id] || "").trim()).length;
+    return `<button data-tab="${v.id}" class="${D.tab === v.id ? "aan" : ""}">${esc(v.kort)} (${c})</button>`;
+  }).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { D.tab = b.dataset.tab; tekenDocent(); });
+  const met = lijst.filter(r => (r[D.tab] || "").trim());
+  $("open").innerHTML = met.length ? met.map(r => `<div class="reactie"><div class="meta">
+      <span class="chip">${r.naam ? esc(r.naam) : "anoniem"}</span><span>${datumDag(r.at)}</span><span>cijfer ${r.cijfer ?? "–"}</span>
+      <button class="weg" data-id="${esc(r.id)}" title="Verwijdert deze hele reactie: open antwoorden én meerkeuze">🗑 hele reactie verwijderen</button></div>
+      <p>${esc(r[D.tab])}</p></div>`).join("") : `<p class="leeg">Nog geen antwoorden op deze vraag.</p>`;
+  $("open").querySelectorAll(".weg").forEach(b => b.onclick = async () => {
+    if (!confirm("Deze hele reactie (alle antwoorden van deze collega) definitief verwijderen? Dit kun je niet ongedaan maken.")) return;
+    try { await deleteDoc(doc(fs, COLLECTIE, b.dataset.id)); } catch(e){ alert("Verwijderen lukte niet: " + e.message); }
+  });
+}
+
+function downloadCsv(){
+  const lijst = gefilterd();
+  const kol = ["datum", ...VRAGEN.map(v => v.id)];
+  const kop = ["Datum", ...VRAGEN.map(v => v.kort || v.titel)];
+  const cel = x => { const s = String(x ?? ""); return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const rij = r => kol.map(k => {
+    if (k === "datum") return new Date(r.at).toLocaleString("nl-NL");
+    const v = vraag(k);
+    if (v.type === "multi") return (r[k] || []).map(w => optieLabel(k, w)).join(", ");
+    if (v.type === "stelling") return r[k] === 0 ? "n.v.t." : r[k];
+    return r[k];
+  }).map(cel).join(";");
+  const tekst = "﻿" + [kop.map(cel).join(";"), ...lijst.map(rij)].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([tekst], {type:"text/csv;charset=utf-8"}));
+  a.download = `collegafeedback-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function tekenLinks(){
+  const u = location.origin + location.pathname;
+  $("links").innerHTML = `<div class="link"><code>${esc(u)}</code><button class="knop licht klein" data-u="${esc(u)}">Kopiëren</button></div>`;
+  $("links").querySelectorAll("button").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.u); b.textContent = "Gekopieerd ✓"; setTimeout(() => b.textContent = "Kopiëren", 1500); } catch(e){}
+  });
+}
+
+async function startDocent(){
+  const u = auth.currentUser || await eersteGebruiker;
+  $("d-laden").hidden = true;
+  const isBeheerder = u && u.uid === BEHEERDER_UID;
+  $("d-login").hidden = isBeheerder;
+  $("d-inhoud").hidden = !isBeheerder;
+  $("uitloggen").hidden = !isBeheerder;
+  if (!isBeheerder) return;
+  tekenLinks();
+  if (D.stop) return;
+  D.stop = onSnapshot(query(collection(fs, COLLECTIE), orderBy("at", "desc"), limit(3000)), snap => {
+    D.reacties = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    tekenDocent();
+  }, fout => {
+    $("kpis").innerHTML = `<p class="melding">Kon de reacties niet laden (${esc(fout.code || fout.message)}). Staan de Firestore-regels voor "${COLLECTIE}" goed?</p>`;
+  });
+}
+
+$("loginform").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("l-fout").hidden = true;
+  try {
+    const r = await signInWithEmailAndPassword(auth, $("l-email").value.trim(), $("l-ww").value);
+    if (r.user.uid !== BEHEERDER_UID){ $("l-fout").textContent = "Dit account is geen beheerder."; $("l-fout").hidden = false; }
+    startDocent();
+  } catch (err){
+    $("l-fout").textContent = "Inloggen lukte niet. Controleer je e-mailadres en wachtwoord.";
+    $("l-fout").hidden = false;
+  }
+});
+$("uitloggen").addEventListener("click", async () => {
+  if (D.stop){ D.stop(); D.stop = null; }
+  await signOut(auth);
+  D.reacties = [];
+  startDocent();
+});
+["f-van","f-tot"].forEach(id => $(id).addEventListener("input", tekenDocent));
+$("f-wis").addEventListener("click", () => { $("f-van").value = ""; $("f-tot").value = ""; tekenDocent(); });
+$("csv").addEventListener("click", downloadCsv);
+$("wis-alles").addEventListener("click", async () => {
+  const lijst = gefilterd();
+  if (!lijst.length){ alert("Er zijn geen reacties om te wissen (met de huidige filters)."); return; }
+  const filterAan = lijst.length !== D.reacties.length;
+  const een = lijst.length === 1;
+  const nr = een ? "1 reactie" : `${lijst.length} reacties`;
+  const wat = filterAan ? `de ${nr} die nu getoond ${een ? "wordt" : "worden"} (volgens je filters)` : (een ? "de enige reactie" : `ALLE ${nr}`);
+  if (!confirm(`Weet je zeker dat je ${wat} wilt wissen?\n\nDit wist alle antwoorden (stellingen, keuzes én open antwoorden) en kan niet ongedaan worden gemaakt. Tip: download eerst de CSV als je ze wilt bewaren.`)) return;
+  if (prompt(`Typ WISSEN om ${nr} definitief te verwijderen.`) !== "WISSEN") return;
+  const knop = $("wis-alles"); knop.disabled = true; knop.textContent = "Bezig met wissen…";
+  try {
+    for (let i = 0; i < lijst.length; i += 400){
+      const batch = writeBatch(fs);
+      lijst.slice(i, i + 400).forEach(r => batch.delete(doc(fs, COLLECTIE, r.id)));
+      await batch.commit();
+    }
+  } catch (e){ alert("Wissen lukte niet helemaal: " + e.message); }
+  knop.disabled = false; knop.textContent = "🗑 Reacties wissen…";
+});
+
+// ================= MODUS =================
+function modus(){
+  const resultaten = location.hash === "#resultaten";
+  document.body.className = resultaten ? "docent" : "student";
+  $("student").hidden = resultaten;
+  $("docent").hidden = !resultaten;
+  document.title = resultaten ? "Feedback van collega's – resultaten" : "Feedback voor Marcel";
+  if (resultaten) startDocent(); else tekenStudent();
+}
+window.addEventListener("hashchange", modus);
+modus();
+if (location.hash !== "#resultaten") zorgVoorLogin().catch(() => {});
+</script>
+</body>
+</html>

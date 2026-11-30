@@ -112,6 +112,8 @@ body.docent{background:#F6F4EF}
 .raster .blok{margin:0}
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .filters label{font-size:13px;font-weight:500;display:flex;flex-direction:column;gap:3px}
+.knop.wis{background:#fff;color:var(--d-oranje);border:1.5px solid var(--m-zalm)}
+.knop.wis:hover{background:var(--l-zalm)}
 .filters select,.filters input,.login input{border:1.5px solid var(--lijn);border-radius:10px;padding:8px 10px;background:#fff}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .kpi{background:var(--vlak);border-radius:14px;padding:12px 14px}
@@ -203,6 +205,7 @@ body.docent{background:#F6F4EF}
           <button class="knop licht klein" id="f-wis">Filters wissen</button>
           <span style="flex:1"></span>
           <button class="knop klein" id="csv">⬇ Download als Excel (CSV)</button>
+          <button class="knop klein wis" id="wis-alles">🗑 Reacties wissen…</button>
         </div>
       </div>
 
@@ -231,7 +234,7 @@ body.docent{background:#F6F4EF}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, deleteDoc, doc, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, query, orderBy, limit, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
 
 // Zelfde Firebase-project als Veeg & Deel; antwoorden komen in de collectie "feedback".
 const firebaseConfig = {
@@ -512,7 +515,7 @@ function tekenDocent(){
   const met = lijst.filter(r => (r[D.tab] || "").trim());
   $("open").innerHTML = met.length ? met.map(r => `<div class="reactie"><div class="meta">
       <span class="chip">${esc(VAKNAAM[r.vak] || "?")}</span><span>${datumDag(r.at)}</span><span>cijfer ${r.cijfer ?? "–"}</span>
-      <button class="weg" data-id="${esc(r.id)}" title="Hele reactie verwijderen">🗑 verwijderen</button></div>
+      <button class="weg" data-id="${esc(r.id)}" title="Verwijdert deze hele reactie: open antwoorden én meerkeuze">🗑 hele reactie verwijderen</button></div>
       <p>${esc(r[D.tab])}</p></div>`).join("") : `<p class="leeg">Nog geen antwoorden op deze vraag.</p>`;
   $("open").querySelectorAll(".weg").forEach(b => b.onclick = async () => {
     if (!confirm("Deze hele reactie (alle antwoorden van deze student) definitief verwijderen? Dit kun je niet ongedaan maken.")) return;
@@ -588,6 +591,27 @@ $("uitloggen").addEventListener("click", async () => {
 ["f-vak","f-van","f-tot"].forEach(id => $(id).addEventListener("input", tekenDocent));
 $("f-wis").addEventListener("click", () => { $("f-vak").value = ""; $("f-van").value = ""; $("f-tot").value = ""; tekenDocent(); });
 $("csv").addEventListener("click", downloadCsv);
+$("wis-alles").addEventListener("click", async () => {
+  const lijst = gefilterd();
+  if (!lijst.length){ alert("Er zijn geen reacties om te wissen (met de huidige filters)."); return; }
+  const filterAan = lijst.length !== D.reacties.length;
+  const een = lijst.length === 1;
+  const nr = een ? "1 reactie" : `${lijst.length} reacties`;
+  const wat = filterAan ? `de ${nr} die nu getoond ${een ? "wordt" : "worden"} (volgens je filters)` : (een ? "de enige reactie" : `ALLE ${nr}`);
+  if (!confirm(`Weet je zeker dat je ${wat} wilt wissen?
+
+Dit wist zowel de meerkeuze- als de open antwoorden en kan niet ongedaan worden gemaakt. Tip: download eerst de CSV als je ze wilt bewaren.`)) return;
+  if (prompt(`Typ WISSEN om ${nr} definitief te verwijderen.`) !== "WISSEN") return;
+  const knop = $("wis-alles"); knop.disabled = true; knop.textContent = "Bezig met wissen…";
+  try {
+    for (let i = 0; i < lijst.length; i += 400){
+      const batch = writeBatch(fs);
+      lijst.slice(i, i + 400).forEach(r => batch.delete(doc(fs, "feedback", r.id)));
+      await batch.commit();
+    }
+  } catch (e){ alert("Wissen lukte niet helemaal: " + e.message); }
+  knop.disabled = false; knop.textContent = "🗑 Reacties wissen…";
+});
 
 // ================= MODUS =================
 function modus(){

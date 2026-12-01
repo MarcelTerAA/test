@@ -34,6 +34,8 @@
   .bijlink{position:relative;z-index:1;font-size:12.5px;font-weight:700;color:var(--oranje-tekst);background:var(--oranje-zacht);border-radius:99px;padding:.3rem .75rem;text-decoration:none;white-space:nowrap;flex-shrink:0}
   .bijlink:hover{background:#fbdcc0}
   @media(max-width:560px){.tegels{grid-template-columns:1fr}.hero{padding:.9rem 1rem}}
+  /* brede weergave op laptop */
+  @media(min-width:1024px){.container{max-width:1100px;padding-top:1.75rem}.tegels{grid-template-columns:repeat(4,1fr);gap:1rem}.tegel.breed{grid-column:span 2}.tegel{padding:1rem}.hero{padding:1.3rem 1.75rem}.hero h1{font-size:28px}}
 </style>
 </head>
 <body>
@@ -52,7 +54,7 @@
       <span class="tekst">
         <span class="soort">Studieloopbaan</span>
         <span class="titel">SLB</span>
-        <span class="uitleg">Doorstroomkeuze en de lessen van periode 6.</span>
+        <span class="uitleg">Doorstroomkeuze en de SLB-lessen.</span>
       </span>
       <span class="pijl" aria-hidden="true">→</span>
     </a>

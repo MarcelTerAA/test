@@ -36,6 +36,9 @@ main#scherm{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:760px;margi
 #navbar{flex:none;border-top:1.5px solid var(--lijn);background:#fff}
 #navbar .rij{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .teller{font-size:13px;color:var(--zacht)}
+/* colofon: onder de knoppenbalk (student) en onderaan het overzicht (docent) */
+#student > .colofon{flex:none;text-align:center;font-size:12px;padding:0 16px 8px}
+#docent > .colofon{text-align:center;padding:24px 16px 8px}
 
 .label{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--d-oker);margin-bottom:6px}
 h1{font-weight:600;font-size:clamp(28px,6vw,42px);line-height:1.1;margin:0 0 12px}
@@ -628,6 +631,6 @@ window.addEventListener("hashchange", modus);
 modus();
 if (location.hash !== "#resultaten") zorgVoorLogin().catch(() => {});
 </script>
-<script src="colofon.js"></script>
+<script src="colofon.js" data-doel="#student, #docent"></script>
 </body>
 </html>
